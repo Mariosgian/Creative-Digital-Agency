@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en" class="dark scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -45,28 +45,32 @@
         }
     </script>
     <style type="text/css">
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
-        
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             background-color: #0f0f17;
             color: #f8fafc;
             overflow-x: hidden;
         }
-        
+
         .gradient-text {
-            background: linear-gradient(90deg, #00f5ff, #6e00ff, #ff00ff);
+            background: linear-gradient(90deg, #00f5ff, #8b5cf6, #ff00ff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
             background-size: 200% 200%;
             animation: gradient-x 8s ease infinite;
         }
-        
+
         .gradient-border {
             position: relative;
         }
-        
+
         .gradient-border::before {
             content: "";
             position: absolute;
@@ -80,17 +84,24 @@
             mask-composite: exclude;
             background-size: 200% 200%;
             animation: gradient-x 8s ease infinite;
+            pointer-events: none;
         }
-        
+
+        .card-hover {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+
         .card-hover:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4), 0 0 30px -10px rgba(110, 0, 255, 0.15);
         }
-        
+
         .nav-link {
             position: relative;
+            padding-bottom: 4px;
         }
-        
+
         .nav-link::after {
             content: '';
             position: absolute;
@@ -99,22 +110,137 @@
             bottom: 0;
             left: 0;
             background: linear-gradient(90deg, #00f5ff, #6e00ff);
-            transition: width 0.3s ease;
+            transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1);
         }
-        
+
         .nav-link:hover::after {
             width: 100%;
         }
-        
+
+        input, textarea, select {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
         input:focus, textarea:focus {
-            box-shadow: 0 0 0 2px rgba(110, 0, 255, 0.5);
+            box-shadow: 0 0 0 2px rgba(110, 0, 255, 0.4);
+            border-color: rgba(110, 0, 255, 0.6) !important;
+        }
+
+        .animation-delay-2000 {
+            animation-delay: 2000ms;
+        }
+
+        /* Gradient CTA buttons */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px -8px rgba(0, 245, 255, 0.3), 0 8px 30px -8px rgba(255, 0, 255, 0.2);
+        }
+
+        .btn-glow:active {
+            transform: translateY(0);
+        }
+
+        /* Social icon hover */
+        .social-icon {
+            transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .social-icon:hover {
+            transform: translateY(-3px);
+            border-color: rgba(0, 245, 255, 0.5);
+            background-color: rgba(0, 245, 255, 0.08);
+        }
+
+        .social-icon:hover i {
+            color: #00f5ff;
+        }
+
+        /* Footer link hover transitions */
+        footer a {
+            transition: color 0.2s ease;
+        }
+
+        /* Subtle section fade-in */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .animate-on-scroll.animate__animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Better gradient button text contrast */
+        .btn-glow, [class*="from-primary"][class*="to-accent"] {
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Client logo images */
+        .client-logo {
+            filter: brightness(0) invert(1);
+            opacity: 0.5;
+            transition: opacity 0.3s ease, filter 0.3s ease;
+        }
+
+        .client-logo:hover {
+            opacity: 0.9;
+        }
+
+        /* Stats number weight */
+        .stat-number {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        /* Newsletter form polish */
+        .newsletter-input {
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .newsletter-input:focus {
+            box-shadow: 0 0 0 2px rgba(0, 245, 255, 0.3);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f0f17;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #6e00ff, #00f5ff);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #8b5cf6, #00f5ff);
+        }
+
+        /* Mobile improvements */
+        @media (max-width: 768px) {
+            .gradient-text {
+                background: linear-gradient(90deg, #33f7ff, #a855f7, #ff44ff);
+                -webkit-background-clip: text;
+                background-clip: text;
+            }
         }
     </style>
 </head>
 <body class="antialiased">
     <!-- Navigation -->
-    <header class="fixed w-full z-50 bg-[#0f0f17]/90 backdrop-blur-md">
-        <div class="container mx-auto px-6 py5">
+    <header class="fixed w-full z-50 bg-[#0f0f17]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="container mx-auto px-6">
             <nav class="flex items-center justify-between py-4">
                 <div class="flex items-center space-x-2">
                     <div class="gradient-border rounded-lg p-1">
@@ -133,11 +259,11 @@
                     <a href="#contact" class="nav-link text-gray-300 hover:text-white transition">Contact</a>
                 </div>
                 
-                <button class="hidden md:block bg-gradient-to-r from-primary to-accent text-white px-6 py-2 rounded-full font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
+                <a href="#contact" class="hidden md:block bg-gradient-to-r from-primary to-accent text-white px-6 py-2.5 rounded-full font-medium btn-glow shadow-lg shadow-primary/20">
                     Get Started
-                </button>
+                </a>
                 
-                <button class="md:hidden text-gray-300 hover:text-white">
+                <button class="md:hidden text-gray-300 hover:text-white" aria-label="Open mobile menu">
                     <i class="fas fa-bars text-2xl"></i>
                 </button>
             </nav>
@@ -155,19 +281,19 @@
                     We craft stunning digital experiences that captivate audiences and drive meaningful results for startups and growing businesses.
                 </p>
                 <div class="flex flex-wrap gap-4">
-                    <button class="bg-gradient-to-r from-primary to-accent text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
+                    <a href="#services" class="inline-block bg-gradient-to-r from-primary to-accent text-white px-8 py-3.5 rounded-full font-semibold btn-glow shadow-lg shadow-primary/20">
                         Explore Services
-                    </button>
-                    <button class="border border-gray-700 text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800/50 transition-colors flex items-center gap-2">
-                        <i class="fas fa-play"></i> Watch Demo
+                    </a>
+                    <button class="border border-gray-700 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/5 hover:border-gray-500 transition-all duration-300 flex items-center gap-2">
+                        <i class="fas fa-play text-sm"></i> Watch Demo
                     </button>
                 </div>
                 
                 <div class="mt-12 flex items-center space-x-4">
                     <div class="flex -space-x-2">
-                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client">
-                        <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client">
+                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
+                        <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
                     </div>
                     <div>
                         <p class="text-sm text-gray-400">Trusted by 150+ clients worldwide</p>
@@ -207,13 +333,18 @@
     <!-- Clients Section -->
     <section class="py-12 bg-gray-900/50 border-y border-gray-800">
         <div class="container mx-auto px-6">
-            <p class="text-center text-gray-400 mb-8">TRUSTED BY INNOVATIVE COMPANIES</p>
-            <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-80 hover:opacity-100 transition-opacity">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/React-icon.svg/1280px-React-icon.svg.png" class="h-8" alt="React">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d5/Tailwind_CSS_Logo.svg/1024px-Tailwind_CSS_Logo.svg.png" class="h-8" alt="TailwindCSS">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Wordpress_Blue_logo.png/1200px-Wordpress_Blue_logo.png" class="h-8" alt="WordPress">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Instagram_logo_2016.svg/1200px-Instagram_logo_2016.svg.png" class="h-8" alt="Instagram">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b2/Stripe_logo%2C_revised_2016.svg/2560px-Stripe_logo%2C_revised_2016.svg.png" class="h-8" alt="Stripe">
+            <p class="text-center text-gray-500 text-xs font-semibold tracking-[0.2em] uppercase mb-8">Trusted by innovative companies</p>
+            <div class="flex flex-wrap justify-center items-center gap-10 md:gap-16">
+                <!-- React -->
+                <svg class="h-8 md:h-9 client-logo" viewBox="0 0 512 512" fill="currentColor" style="color:#888"><circle cx="256" cy="256" r="36"/><ellipse cx="256" cy="256" rx="200" ry="80" fill="none" stroke="currentColor" stroke-width="16"/><ellipse cx="256" cy="256" rx="200" ry="80" fill="none" stroke="currentColor" stroke-width="16" transform="rotate(60 256 256)"/><ellipse cx="256" cy="256" rx="200" ry="80" fill="none" stroke="currentColor" stroke-width="16" transform="rotate(120 256 256)"/></svg>
+                <!-- Tailwind -->
+                <span class="client-logo text-gray-500 hover:text-gray-300 transition-colors text-lg font-bold tracking-wide" style="font-family:system-ui">tailwindcss</span>
+                <!-- WordPress -->
+                <span class="client-logo text-gray-500 hover:text-gray-300 transition-colors text-lg font-bold tracking-wide" style="font-family:serif">WordPress</span>
+                <!-- Figma -->
+                <span class="client-logo text-gray-500 hover:text-gray-300 transition-colors text-lg font-bold tracking-wide" style="font-family:system-ui">Figma</span>
+                <!-- Stripe -->
+                <span class="client-logo text-gray-500 hover:text-gray-300 transition-colors text-lg font-bold tracking-wide" style="font-family:system-ui;font-weight:900">stripe</span>
             </div>
         </div>
     </section>
@@ -222,7 +353,7 @@
     <section id="services" class="py-20 px-6">
         <div class="container mx-auto">
             <div class="text-center mb-16">
-                <span class="inline-block px-3 py-1 text-xs font-semibold leading-5 text-primary bg-primary/10 rounded-full uppercase mb-4">Our Services</span>
+                <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-wider text-primary bg-primary/10 rounded-full uppercase mb-4">Our Services</span>
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">Digital Solutions That <span class="gradient-text">Spark Growth</span></h2>
                 <p class="text-gray-400 max-w-2xl mx-auto">We combine strategy, design, and technology to build brands that stand out and scale businesses efficiently.</p>
             </div>
@@ -230,42 +361,42 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <!-- Service Card 1 -->
                 <div class="gradient-border rounded-2xl p-1">
-                    <div class="bg-gray-900 rounded-2xl p-6 h-full card-hover transition-all duration-300 hover:border-primary/30">
-                        <div class="w-14 h-14 rounded-lg bg-primary/10 flex items-center justify-center mb-4">
+                    <div class="bg-gray-900 rounded-2xl p-7 h-full card-hover">
+                        <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-5">
                             <i class="fas fa-code text-primary text-2xl"></i>
                         </div>
                         <h3 class="text-xl font-bold mb-3">Web Development</h3>
-                        <p class="text-gray-400 mb-4">Custom websites built for performance, security, and stunning user experiences that convert visitors to customers.</p>
-                        <a href="#" class="inline-flex items-center text-primary font-medium hover:opacity-80">
-                            Learn more <i class="fas fa-arrow-right ml-2"></i>
+                        <p class="text-gray-400 mb-5 leading-relaxed">Custom websites built for performance, security, and stunning user experiences that convert visitors to customers.</p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:opacity-80 transition-opacity group">
+                            Learn more <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
                 
                 <!-- Service Card 2 -->
                 <div class="gradient-border rounded-2xl p-1">
-                    <div class="bg-gray-900 rounded-2xl p-6 h-full card-hover transition-all duration-300 hover:border-secondary/30">
-                        <div class="w-14 h-14 rounded-lg bg-secondary/10 flex items-center justify-center mb-4">
+                    <div class="bg-gray-900 rounded-2xl p-7 h-full card-hover">
+                        <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center mb-5">
                             <i class="fas fa-paint-brush text-secondary text-2xl"></i>
                         </div>
                         <h3 class="text-xl font-bold mb-3">Brand Identity</h3>
-                        <p class="text-gray-400 mb-4">Powerful branding that tells your unique story and creates emotional connections with your target audience.</p>
-                        <a href="#" class="inline-flex items-center text-secondary font-medium hover:opacity-80">
-                            Learn more <i class="fas fa-arrow-right ml-2"></i>
+                        <p class="text-gray-400 mb-5 leading-relaxed">Powerful branding that tells your unique story and creates emotional connections with your target audience.</p>
+                        <a href="#" class="inline-flex items-center text-secondary font-medium hover:opacity-80 transition-opacity group">
+                            Learn more <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
                 
                 <!-- Service Card 3 -->
                 <div class="gradient-border rounded-2xl p-1">
-                    <div class="bg-gray-900 rounded-2xl p-6 h-full card-hover transition-all duration-300 hover:border-accent/30">
-                        <div class="w-14 h-14 rounded-lg bg-accent/10 flex items-center justify-center mb-4">
+                    <div class="bg-gray-900 rounded-2xl p-7 h-full card-hover">
+                        <div class="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center mb-5">
                             <i class="fas fa-chart-line text-accent text-2xl"></i>
                         </div>
                         <h3 class="text-xl font-bold mb-3">SEO & Growth</h3>
-                        <p class="text-gray-400 mb-4">Data-driven SEO strategies that increase organic traffic and qualified leads for sustainable business growth.</p>
-                        <a href="#" class="inline-flex items-center text-accent font-medium hover:opacity-80">
-                            Learn more <i class="fas fa-arrow-right ml-2"></i>
+                        <p class="text-gray-400 mb-5 leading-relaxed">Data-driven SEO strategies that increase organic traffic and qualified leads for sustainable business growth.</p>
+                        <a href="#" class="inline-flex items-center text-accent font-medium hover:opacity-80 transition-opacity group">
+                            Learn more <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
@@ -278,20 +409,20 @@
         <div class="container mx-auto px-6">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
                 <div class="p-6">
-                    <h3 class="text-4xl md:text-5xl font-bold gradient-text mb-2">150+</h3>
-                    <p class="text-gray-400">Happy Clients</p>
+                    <h3 class="text-4xl md:text-5xl gradient-text stat-number mb-3">150+</h3>
+                    <p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Happy Clients</p>
                 </div>
                 <div class="p-6">
-                    <h3 class="text-4xl md:text-5xl font-bold gradient-text mb-2">98%</h3>
-                    <p class="text-gray-400">Client Retention</p>
+                    <h3 class="text-4xl md:text-5xl gradient-text stat-number mb-3">98%</h3>
+                    <p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Client Retention</p>
                 </div>
                 <div class="p-6">
-                    <h3 class="text-4xl md:text-5xl font-bold gradient-text mb-2">3.2x</h3>
-                    <p class="text-gray-400">Avg. Growth</p>
+                    <h3 class="text-4xl md:text-5xl gradient-text stat-number mb-3">3.2x</h3>
+                    <p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Avg. Growth</p>
                 </div>
                 <div class="p-6">
-                    <h3 class="text-4xl md:text-5xl font-bold gradient-text mb-2">24/7</h3>
-                    <p class="text-gray-400">Support</p>
+                    <h3 class="text-4xl md:text-5xl gradient-text stat-number mb-3">24/7</h3>
+                    <p class="text-gray-400 text-sm font-medium uppercase tracking-wider">Support</p>
                 </div>
             </div>
         </div>
@@ -301,7 +432,7 @@
     <section id="work" class="py-20 px-6">
         <div class="container mx-auto">
             <div class="text-center mb-16">
-                <span class="inline-block px-3 py-1 text-xs font-semibold leading-5 text-primary bg-primary/10 rounded-full uppercase mb-4">Our Portfolio</span>
+                <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-wider text-primary bg-primary/10 rounded-full uppercase mb-4">Our Portfolio</span>
                 <h2 class="text-3xl md:text-4xl font-bold mb-4"><span class="gradient-text">Success Stories</span> That Inspire</h2>
                 <p class="text-gray-400 max-w-2xl mx-auto">Explore our transformative work with ambitious startups and established brands.</p>
             </div>
@@ -311,7 +442,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">Bloom E-commerce</h3>
@@ -322,8 +453,8 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2">Bloom E-commerce</h3>
                             <p class="text-gray-400 mb-4">Revolutionary plant-based cosmetics store with custom Shopify integration.</p>
-                            <button class="text-primary font-medium hover:opacity-80 flex items-center">
-                                View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                            <button class="text-primary font-medium hover:opacity-80 flex items-center group/btn transition-opacity">
+                                View Case Study <i class="fas fa-arrow-right ml-2 transition-transform group-hover/btn:translate-x-1"></i>
                             </button>
                         </div>
                     </div>
@@ -333,7 +464,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">EduTech Platform</h3>
@@ -344,8 +475,8 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2">EduTech Platform</h3>
                             <p class="text-gray-400 mb-4">Mobile-first learning platform with interactive course builder.</p>
-                            <button class="text-secondary font-medium hover:opacity-80 flex items-center">
-                                View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                            <button class="text-secondary font-medium hover:opacity-80 flex items-center group/btn transition-opacity">
+                                View Case Study <i class="fas fa-arrow-right ml-2 transition-transform group-hover/btn:translate-x-1"></i>
                             </button>
                         </div>
                     </div>
@@ -355,7 +486,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">FinTech Dashboard</h3>
@@ -366,8 +497,8 @@
                         <div class="p-6">
                             <h3 class="text-xl font-bold mb-2">FinTech Dashboard</h3>
                             <p class="text-gray-400 mb-4">Data visualization dashboard for investment tracking platform.</p>
-                            <button class="text-accent font-medium hover:opacity-80 flex items-center">
-                                View Case Study <i class="fas fa-arrow-right ml-2"></i>
+                            <button class="text-accent font-medium hover:opacity-80 flex items-center group/btn transition-opacity">
+                                View Case Study <i class="fas fa-arrow-right ml-2 transition-transform group-hover/btn:translate-x-1"></i>
                             </button>
                         </div>
                     </div>
@@ -375,8 +506,8 @@
             </div>
             
             <div class="text-center">
-                <button class="border border-gray-700 text-white px-8 py-3 rounded-full font-medium hover:bg-gray-800/50 transition-colors flex items-center gap-2 mx-auto">
-                    View All Projects <i class="fas fa-arrow-right ml-2"></i>
+                <button class="border border-gray-700 text-white px-8 py-3.5 rounded-full font-medium hover:bg-white/5 hover:border-gray-500 transition-all duration-300 flex items-center gap-2 mx-auto group">
+                    View All Projects <i class="fas fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
                 </button>
             </div>
         </div>
@@ -386,7 +517,7 @@
     <section id="about" class="py-20 bg-gray-900/50 border-y border-gray-800">
         <div class="container mx-auto px-6">
             <div class="text-center mb-16">
-                <span class="inline-block px-3 py-1 text-xs font-semibold leading-5 text-primary bg-primary/10 rounded-full uppercase mb-4">Testimonials</span>
+                <span class="inline-block px-4 py-1.5 text-xs font-semibold tracking-wider text-primary bg-primary/10 rounded-full uppercase mb-4">Testimonials</span>
                 <h2 class="text-3xl md:text-4xl font-bold mb-4">What Our <span class="gradient-text">Clients Say</span></h2>
             </div>
             
@@ -394,13 +525,13 @@
                 <div class="flex-1 gradient-border rounded-2xl p-1 h-full">
                     <div class="bg-gray-900 rounded-2xl p-8 h-full">
                         <div class="flex items-center mb-6">
-                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Client">
+                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Sarah Johnson, Founder of Bloom Cosmetics">
                             <div class="ml-4">
                                 <h4 class="font-bold">Sarah Johnson</h4>
                                 <p class="text-sm text-gray-400">Founder, Bloom Cosmetics</p>
                             </div>
                         </div>
-                        <p class="text-gray-300 mb-6">"TechSpark transformed our online presence completely. Our e-commerce site went from struggling to our primary revenue channel in just 3 months. Their attention to detail and strategic approach made all the difference."</p>
+                        <p class="text-gray-300 mb-6 leading-relaxed">"TechSpark transformed our online presence completely. Our e-commerce site went from struggling to our primary revenue channel in just 3 months. Their attention to detail and strategic approach made all the difference."</p>
                         <div class="flex items-center">
                             <i class="fas fa-star text-yellow-400"></i>
                             <i class="fas fa-star text-yellow-400"></i>
@@ -414,13 +545,13 @@
                 <div class="flex-1 gradient-border rounded-2xl p-1 h-full">
                     <div class="bg-gray-900 rounded-2xl p-8 h-full">
                         <div class="flex items-center mb-6">
-                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Client">
+                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Michael Chen, CEO of EduTech Solutions">
                             <div class="ml-4">
                                 <h4 class="font-bold">Michael Chen</h4>
                                 <p class="text-sm text-gray-400">CEO, EduTech Solutions</p>
                             </div>
                         </div>
-                        <p class="text-gray-300 mb-6">"Working with TechSpark was a game-changer for our startup. They didn't just build a website - they created a platform that perfectly embodies our educational mission while being incredibly intuitive for our students."</p>
+                        <p class="text-gray-300 mb-6 leading-relaxed">"Working with TechSpark was a game-changer for our startup. They didn't just build a website - they created a platform that perfectly embodies our educational mission while being incredibly intuitive for our students."</p>
                         <div class="flex items-center">
                             <i class="fas fa-star text-yellow-400"></i>
                             <i class="fas fa-star text-yellow-400"></i>
@@ -442,9 +573,9 @@
                     <div class="relative z-10">
                         <h2 class="text-3xl md:text-4xl font-bold mb-6">Ready to Ignite Your <span class="gradient-text">Digital Transformation</span>?</h2>
                         <p class="text-gray-400 max-w-2xl mx-auto mb-8">Let's discuss how we can help your business stand out in the digital landscape.</p>
-                        <button class="bg-gradient-to-r from-primary to-accent text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/20">
+                        <a href="#contact" class="inline-block bg-gradient-to-r from-primary to-accent text-white px-8 py-3.5 rounded-full font-semibold btn-glow shadow-lg shadow-primary/20">
                             Schedule Free Consultation
-                        </button>
+                        </a>
                     </div>
                     
                     <div class="absolute -top-20 -right-20 z-0 w-[300px] h-[300px] rounded-full bg-primary/10 blur-3xl"></div>
@@ -495,17 +626,17 @@
                     </div>
                     
                     <div class="mt-12 flex space-x-4">
-                        <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-gray-800 transition-colors">
-                            <i class="fab fa-twitter text-gray-300"></i>
+                        <a href="#" class="social-icon w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center" aria-label="Twitter">
+                            <i class="fab fa-twitter text-gray-400"></i>
                         </a>
-                        <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-gray-800 transition-colors">
-                            <i class="fab fa-instagram text-gray-300"></i>
+                        <a href="#" class="social-icon w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center" aria-label="Instagram">
+                            <i class="fab fa-instagram text-gray-400"></i>
                         </a>
-                        <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-gray-800 transition-colors">
-                            <i class="fab fa-linkedin-in text-gray-300"></i>
+                        <a href="#" class="social-icon w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center" aria-label="LinkedIn">
+                            <i class="fab fa-linkedin-in text-gray-400"></i>
                         </a>
-                        <a href="#" class="w-10 h-10 rounded-full border border-gray-700 flex items-center justify-center hover:bg-gray-800 transition-colors">
-                            <i class="fab fa-dribbble text-gray-300"></i>
+                        <a href="#" class="social-icon w-11 h-11 rounded-full border border-gray-700 flex items-center justify-center" aria-label="Dribbble">
+                            <i class="fab fa-dribbble text-gray-400"></i>
                         </a>
                     </div>
                 </div>
@@ -513,29 +644,31 @@
                 <div>
                     <div class="gradient-border rounded-2xl p-1">
                         <div class="bg-gray-900 rounded-2xl p-8">
-                            <form>
+                            <form action="https://formsubmit.co/your@email.com" method="POST">
+                                <input type="hidden" name="_subject" value="New message from TechSpark Studio">
+                                <input type="hidden" name="_captcha" value="false">
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                                     <div>
                                         <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
-                                        <input type="text" id="name" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="John Doe">
+                                        <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="John Doe">
                                     </div>
                                     <div>
                                         <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                                        <input type="email" id="email" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="you@company.com">
+                                        <input type="email" id="email" name="email" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="you@company.com">
                                     </div>
                                 </div>
                                 
                                 <div class="mb-6">
                                     <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
-                                    <input type="text" id="subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="How can we help?">
+                                    <input type="text" id="subject" name="subject" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="How can we help?">
                                 </div>
                                 
                                 <div class="mb-6">
                                     <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Message</label>
-                                    <textarea id="message" rows="4" class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="Tell us about your project..."></textarea>
+                                    <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 bg-gray-800 border border-gray-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white" placeholder="Tell us about your project..."></textarea>
                                 </div>
                                 
-                                <button type="submit" class="w-full bg-gradient-to-r from-primary to-accent text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-opacity">
+                                <button type="submit" class="w-full bg-gradient-to-r from-primary to-accent text-white px-6 py-3.5 rounded-lg font-semibold btn-glow">
                                     Send Message
                                 </button>
                             </form>
@@ -602,20 +735,20 @@
                     <h3 class="font-bold text-lg text-white mb-4">Stay Updated</h3>
                     <p class="text-gray-400 mb-4">Subscribe to our newsletter for the latest updates and insights.</p>
                     <form class="flex">
-                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-primary w-full">
-                        <button type="submit" class="bg-primary text-white px-4 py-2 rounded-r-lg hover:opacity-90 transition-opacity">
-                            <i class="fas fa-paper-plane"></i>
+                        <input type="email" placeholder="Your email" class="newsletter-input bg-gray-800 border border-gray-700 border-r-0 text-white px-4 py-2.5 rounded-l-lg focus:outline-none w-full min-w-0 text-sm">
+                        <button type="submit" class="bg-gradient-to-r from-primary to-secondary text-white px-5 py-2.5 rounded-r-lg hover:opacity-90 transition-all duration-200 flex-shrink-0">
+                            <i class="fas fa-paper-plane text-sm"></i>
                         </button>
                     </form>
                 </div>
             </div>
             
-            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
-                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 TechSpark Studio. All rights reserved.</p>
-                <div class="flex space-x-6">
-                    <a href="#" class="text-gray-400 hover:text-primary text-sm transition-colors">Privacy Policy</a>
-                    <a href="#" class="text-gray-400 hover:text-primary text-sm transition-colors">Terms of Service</a>
-                    <a href="#" class="text-gray-400 hover:text-primary text-sm transition-colors">Cookies</a>
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">© 2024 TechSpark Studio. All rights reserved.</p>
+                <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
+                    <a href="#" class="text-gray-500 hover:text-primary text-sm transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-500 hover:text-primary text-sm transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-500 hover:text-primary text-sm transition-colors">Cookies</a>
                 </div>
             </div>
         </div>
@@ -657,9 +790,9 @@
                 <a href="#work" class="text-2xl font-medium text-gray-300 hover:text-white transition">Work</a>
                 <a href="#about" class="text-2xl font-medium text-gray-300 hover:text-white transition">About</a>
                 <a href="#contact" class="text-2xl font-medium text-gray-300 hover:text-white transition">Contact</a>
-                <button class="bg-gradient-to-r from-primary to-accent text-white px-8 py-3 rounded-full font-medium hover:opacity-90 transition-opacity shadow-lg shadow-primary/20 mt-8 w-full">
+                <a href="#contact" class="bg-gradient-to-r from-primary to-accent text-white px-8 py-3.5 rounded-full font-semibold btn-glow shadow-lg shadow-primary/20 mt-8 w-full text-center block">
                     Get Started
-                </button>
+                </a>
             </nav>
         `;
         document.body.appendChild(mobileMenu);
