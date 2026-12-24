@@ -9,48 +9,10 @@
     <meta property="og:description" content="TechSpark Studio — web development, UI/UX design and digital marketing for startups and growing businesses.">
     <meta property="og:type" content="website">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f0f17%22/><text x=%2250%22 y=%2270%22 font-size=%2256%22 font-family=%22Arial%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2300e5ff%22>T</text></svg>">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        primary: '#00f5ff',
-                        secondary: '#6e00ff',
-                        accent: '#ff00ff',
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    animation: {
-                        'gradient-x': 'gradient-x 8s ease infinite',
-                        'float': 'float 6s ease-in-out infinite',
-                    },
-                    keyframes: {
-                        'gradient-x': {
-                            '0%, 100%': {
-                                'background-size':'200% 200%',
-                                'background-position': 'left center'
-                            },
-                            '50%': {
-                                'background-size':'200% 200%',
-                                'background-position': 'right center'
-                            }
-                        },
-                        'float': {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-20px)' }
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="assets/vendor/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="assets/vendor/font-awesome/6.4.0/css/all.min.css">
     <style type="text/css">
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+        @import url('assets/fonts/Inter.css');
 
         * {
             scroll-behavior: smooth;
@@ -243,6 +205,7 @@
         /* animated/decorative elements must not widen the mobile layout */
         section, footer { overflow-x: clip; }
     </style>
+  <link rel="stylesheet" href="assets/tailwind.css">
 </head>
 <body class="antialiased">
     <!-- Navigation -->
@@ -298,9 +261,9 @@
                 
                 <div class="mt-12 flex items-center space-x-4">
                     <div class="flex -space-x-2">
-                        <img src="https://randomuser.me/api/portraits/women/12.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
-                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
-                        <img src="https://randomuser.me/api/portraits/women/45.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
+                        <img src="assets/img/randomuser-api-portraits-women-12.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
+                        <img src="assets/img/randomuser-api-portraits-men-32.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
+                        <img src="assets/img/randomuser-api-portraits-women-45.jpg" class="w-10 h-10 rounded-full border-2 border-gray-800" alt="Client testimonial portrait">
                     </div>
                     <div>
                         <p class="text-sm text-gray-400">Trusted by 150+ clients worldwide</p>
@@ -319,7 +282,7 @@
             <div class="lg:w-1/2 relative animate__animated animate__fadeInRight">
                 <div class="gradient-border rounded-3xl p-1 max-w-md mx-auto">
                     <div class="bg-gray-900 rounded-3xl overflow-hidden relative">
-                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-auto" alt="Digital Agency">
+                        <img src="assets/img/unsplash-1551288049-bebda4e38f71-w1470.jpg" class="w-full h-auto" alt="Digital Agency">
                         <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 to-transparent p-6">
                             <h3 class="text-white font-bold text-xl mb-1">E-commerce Redesign</h3>
                             <p class="text-gray-300 text-sm">Increased conversions by 220%</p>
@@ -449,7 +412,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="assets/img/unsplash-1551434678-e076c223a692-w1470.jpg" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">Bloom E-commerce</h3>
@@ -471,7 +434,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="assets/img/unsplash-1467232004584-a241de8bcf5d-w1469.jpg" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">EduTech Platform</h3>
@@ -493,7 +456,7 @@
                 <div class="gradient-border rounded-2xl p-1 group">
                     <div class="bg-gray-900 rounded-2xl overflow-hidden h-full card-hover transition-all duration-300">
                         <div class="relative overflow-hidden">
-                            <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
+                            <img src="assets/img/unsplash-1454165804606-c3d57bc86b40-w1470.jpg" class="w-full h-52 object-cover transition-transform duration-500 group-hover:scale-110" alt="Project">
                             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                                 <div>
                                     <h3 class="text-white font-bold text-xl mb-1">FinTech Dashboard</h3>
@@ -532,7 +495,7 @@
                 <div class="flex-1 gradient-border rounded-2xl p-1 h-full">
                     <div class="bg-gray-900 rounded-2xl p-8 h-full">
                         <div class="flex items-center mb-6">
-                            <img src="https://randomuser.me/api/portraits/women/32.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Sarah Johnson, Founder of Bloom Cosmetics">
+                            <img src="assets/img/randomuser-api-portraits-women-32.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Sarah Johnson, Founder of Bloom Cosmetics">
                             <div class="ml-4">
                                 <h4 class="font-bold">Sarah Johnson</h4>
                                 <p class="text-sm text-gray-400">Founder, Bloom Cosmetics</p>
@@ -552,7 +515,7 @@
                 <div class="flex-1 gradient-border rounded-2xl p-1 h-full">
                     <div class="bg-gray-900 rounded-2xl p-8 h-full">
                         <div class="flex items-center mb-6">
-                            <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Michael Chen, CEO of EduTech Solutions">
+                            <img src="assets/img/randomuser-api-portraits-men-45.jpg" class="w-14 h-14 rounded-full border-2 border-primary/30" alt="Michael Chen, CEO of EduTech Solutions">
                             <div class="ml-4">
                                 <h4 class="font-bold">Michael Chen</h4>
                                 <p class="text-sm text-gray-400">CEO, EduTech Solutions</p>
@@ -751,7 +714,7 @@
             </div>
             
             <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500 text-sm">© 2024 TechSpark Studio. All rights reserved.</p>
+                <p class="text-gray-500 text-sm">© <span data-year>2024</span> TechSpark Studio. All rights reserved.</p>
                 <div class="flex flex-wrap justify-center gap-x-6 gap-y-2">
                     <a href="#" class="text-gray-500 hover:text-primary text-sm transition-colors">Privacy Policy</a>
                     <a href="#" class="text-gray-500 hover:text-primary text-sm transition-colors">Terms of Service</a>
@@ -849,5 +812,6 @@
         });
         animateOnScroll(); // Initial check, after the class has been added
     </script>
+<script src="assets/consent.js" defer></script>
 </body>
 </html>
